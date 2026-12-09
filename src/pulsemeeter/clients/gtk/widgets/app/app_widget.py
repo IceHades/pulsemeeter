@@ -32,6 +32,7 @@ class AppWidget(Gtk.Frame):
         self.app_model = app_model
         super().__init__()
 
+        self.add_css_class('app-frame')
         self.app_type = app_model.app_type
         self.label = Gtk.Label()
         self.label.set_markup(f'<b>{self.app_model.label}</b>')

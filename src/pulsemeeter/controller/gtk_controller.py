@@ -14,6 +14,7 @@ from pulsemeeter.model.device_model import DeviceModel
 from pulsemeeter.model.app_model import AppModel
 
 from pulsemeeter.clients.gtk.layouts import layout_manager
+from pulsemeeter.clients.gtk import themes
 from pulsemeeter.clients.gtk.widgets.content import Content
 from pulsemeeter.clients.gtk.widgets.device.device_widget import DeviceWidget
 from pulsemeeter.clients.gtk.widgets.app.app_widget import AppWidget
@@ -98,6 +99,8 @@ class GtkController(SignalModel):
         self.create_content(self.config_model.layout)
         self.window = Gtk.Window(title='Pulsemeeter', application=application)
         self.window.set_default_size(self.config_model.window_width, self.config_model.window_height)
+        self.window.add_css_class('pulsemeeter')
+        themes.apply_theme(self.config_model.theme)
         self.window.set_child(self.content)
         self.connect_window_gtk_events()
 
@@ -306,6 +309,10 @@ class GtkController(SignalModel):
         self.config_model.cleanup = config_schema['cleanup']
         layout_changed = self.config_model.layout != config_schema['layout']
         self.config_model.layout = config_schema['layout']
+        theme = config_schema.get('theme') or self.config_model.theme
+        if theme != self.config_model.theme:
+            self.config_model.theme = theme
+            themes.apply_theme(theme)
         if layout_changed:
             self.rebuild_content()
         elif vumeters_changed:

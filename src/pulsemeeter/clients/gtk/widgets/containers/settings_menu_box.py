@@ -2,6 +2,7 @@ import gettext
 
 from pulsemeeter.clients.gtk.widgets.common.dropdown_widget import LabeledDropDown
 from pulsemeeter.clients.gtk.layouts import layout_manager
+from pulsemeeter.clients.gtk import themes
 
 # pylint: disable=wrong-import-order,wrong-import-position
 import gi
@@ -29,6 +30,8 @@ class SettingsMenuBox(Gtk.Box):
         self.cleanup = Gtk.CheckButton(label=_('Enable Cleanup'))
         self.layout = LabeledDropDown(_('Layout '))
         self.layout.load_list(layout_manager.get_layout_list())
+        self.theme = LabeledDropDown(_('Theme '))
+        self.theme.load_list(themes.get_theme_list())
 
         self.apply_button = Gtk.Button(label=_('Apply'))
         self.help_button = Gtk.Button(icon_name='help-about-symbolic')
@@ -41,6 +44,7 @@ class SettingsMenuBox(Gtk.Box):
         self.vumeters.set_tooltip_text(_('Enable or disable VU meters (volume peak)'))
         self.cleanup.set_tooltip_text(_('Enable or disable cleaning up devices and connections upon closing'))
         self.layout.set_tooltip_text(_('Select the GUI layout'))
+        self.theme.set_tooltip_text(_('Select the color theme'))
 
         button_box = Gtk.Box(vexpand=False, halign=Gtk.Align.END, valign=Gtk.Align.END, spacing=6)
         button_box.append(self.help_button)
@@ -50,6 +54,7 @@ class SettingsMenuBox(Gtk.Box):
         mainbox.append(self.vumeters)
         mainbox.append(self.cleanup)
         mainbox.append(self.layout)
+        mainbox.append(self.theme)
         mainbox.append(button_box)
 
         self.apply_button.connect('clicked', self.apply_settings)
@@ -61,12 +66,14 @@ class SettingsMenuBox(Gtk.Box):
         self.vumeters.set_active(config_model.vumeters)
         self.cleanup.set_active(config_model.cleanup)
         self.layout.set_active_name(config_model.layout)
+        self.theme.set_active_name(config_model.theme)
 
     def to_schema(self):
         return {
             'vumeters': self.vumeters.get_active(),
             'cleanup': self.cleanup.get_active(),
             'layout': self.layout.get_active_text(),
+            'theme': self.theme.get_active_text(),
         }
 
     def apply_settings(self, _):

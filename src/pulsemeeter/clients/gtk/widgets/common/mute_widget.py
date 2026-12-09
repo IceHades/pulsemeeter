@@ -20,6 +20,7 @@ class MuteWidget(Gtk.ToggleButton):
         image = Gtk.Image.new_from_gicon(icon)
         super().__init__(active=active, *args, **kwargs)
         self.set_child(image)
+        self.add_css_class('mute-button')
         self._signal_handler_id = self.connect('toggled', self._on_toggled)
         Gtk.Accessible.update_property(self, [Gtk.AccessibleProperty.LABEL], [_('Mute')])
         self.set_tooltip_text(_('Mute toggle'))
