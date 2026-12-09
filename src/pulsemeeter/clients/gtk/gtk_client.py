@@ -99,6 +99,7 @@ class GtkClient(Gtk.Application):
             'device_change': self.device_controller.update_device,
             'pa_hotplug': self.device_controller.handle_hotplug,
             'pa_unplug': self.device_controller.handle_unplug,
+            'reload': self.device_controller.reload_devices,
             'app_volume': self.app_controller.set_volume,
             'app_mute': self.app_controller.set_mute,
             'app_device': self.app_controller.change_device,

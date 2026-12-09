@@ -58,7 +58,13 @@ def arrange_widgets(content):
     scrolled.set_child(stack)
 
     main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    main_box.append(tab_bar)  # or just switcher if you don’t need scrolling
+    tab_bar.set_hexpand(True)
+    content.reload_button.set_valign(Gtk.Align.CENTER)
+    content.reload_button.set_margin_end(6)
+    top_bar = Gtk.Box(spacing=6)
+    top_bar.append(tab_bar)
+    top_bar.append(content.reload_button)
+    main_box.append(top_bar)
     main_box.append(scrolled)
 
     content.append(main_box)
