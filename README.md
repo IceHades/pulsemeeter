@@ -10,6 +10,7 @@ A frontend to ease the use of pulseaudio's routing capabilities, much like voice
 ## Changes in this fork
 - **Reload button:** a new button in the top right corner (or press <kbd>F5</kbd>) rescans all audio devices, recreates missing virtual devices, refreshes the app list and reconnects every route, so you no longer have to restart Pulsemeeter.
 - **Dark Relic theme:** a dark theme with gold frames and cyan highlights. Select it in the settings menu under *Theme* and press *Apply*. Choose *System* to go back to your desktop's GTK theme.
+- **Language setting:** pick the interface language in the settings menu under *Language* (System, English, Deutsch, Español, Eesti, Português (Brasil)). The change takes effect after restarting Pulsemeeter.
 
 ## Installing this fork
 

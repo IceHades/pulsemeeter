@@ -309,6 +309,7 @@ class GtkController(SignalModel):
         self.config_model.cleanup = config_schema['cleanup']
         layout_changed = self.config_model.layout != config_schema['layout']
         self.config_model.layout = config_schema['layout']
+        self.config_model.language = config_schema.get('language') or self.config_model.language
         theme = config_schema.get('theme') or self.config_model.theme
         theme_changed = theme != self.config_model.theme
         if theme_changed:
