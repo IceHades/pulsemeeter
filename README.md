@@ -2,6 +2,58 @@
 
 A frontend to ease the use of pulseaudio's routing capabilities, much like voicemeeter's workflow
 
+> [!NOTE]
+> **This is a personal fork of [theRealCarneiro/pulsemeeter](https://github.com/theRealCarneiro/pulsemeeter).**
+> The changes in this fork are built with the help of AI (Claude by Anthropic) and are reviewed and tested by me before they are merged.
+> For the official version, bug reports and support, please use the [original repository](https://github.com/theRealCarneiro/pulsemeeter).
+
+## Changes in this fork
+- **Reload button:** a new button in the top right corner (or press <kbd>F5</kbd>) rescans all audio devices, recreates missing virtual devices, refreshes the app list and reconnects every route, so you no longer have to restart Pulsemeeter.
+
+## Installing this fork
+
+### 1. Remove other Pulsemeeter installations
+If you installed Pulsemeeter from the AUR, pip or another package manager, remove it first so the two versions do not get mixed up:
+```sh
+sudo pacman -R pulsemeeter
+```
+Your configuration in `~/.config/pulsemeeter` is kept.
+
+### 2. Install the dependencies
+Arch / EndeavourOS / Manjaro:
+```sh
+sudo pacman -S --needed git make python python-pip python-pydantic python-gobject gtk4 pipewire-pulse
+```
+Debian / Ubuntu:
+```sh
+sudo apt install git make python3 python3-pip python3-pydantic python3-gi gir1.2-gtk-4.0 pipewire-pulse
+```
+Fedora:
+```sh
+sudo dnf install git make python3 python3-pip python3-pydantic python3-gobject gtk4 pipewire-pulseaudio
+```
+
+### 3. Build and install
+```sh
+git clone https://github.com/IceHades/pulsemeeter.git
+cd pulsemeeter
+sudo make install
+```
+This installs Pulsemeeter to `/usr/local`. Start it from your application menu or by running `pulsemeeter`.
+
+### Updating
+```sh
+cd pulsemeeter
+git pull
+sudo make install
+```
+
+### Uninstalling
+```sh
+cd pulsemeeter
+sudo make uninstall
+```
+
 [![translated](https://hosted.weblate.org/widget/pulsemeeter/pulsemeeter/svg-badge.svg)](https://hosted.weblate.org/projects/pulsemeeter/pulsemeeter/)
 [![pypi](https://img.shields.io/pypi/v/pulsemeeter)](https://pypi.org/project/pulsemeeter/)
 [![AUR](https://img.shields.io/aur/version/pulsemeeter?label=AUR-stable&color=cyan)](https://aur.archlinux.org/packages/pulsemeeter/)

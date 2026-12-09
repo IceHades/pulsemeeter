@@ -79,7 +79,8 @@ def arrange_widgets(content):
     content.settings_button.set_popover(settings_popover)
 
     settings_box = Gtk.Box(halign=Gtk.Align.END, valign=Gtk.Align.START, vexpand=False,
-                           margin_top=6, margin_end=6)
+                           margin_top=6, margin_end=6, spacing=6)
+    settings_box.append(content.reload_button)
     settings_box.append(content.settings_button)
 
     scrolled = Gtk.ScrolledWindow(hexpand=True, vexpand=True)

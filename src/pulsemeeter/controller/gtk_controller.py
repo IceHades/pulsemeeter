@@ -359,6 +359,21 @@ class GtkController(SignalModel):
         for signal_name, callback in signal_map.items():
             self.window.connect(signal_name, callback)
 
+        shortcut_controller = Gtk.ShortcutController()
+        shortcut_controller.set_scope(Gtk.ShortcutScope.GLOBAL)
+        shortcut_controller.add_shortcut(Gtk.Shortcut.new(
+            Gtk.ShortcutTrigger.parse_string('F5'),
+            Gtk.CallbackAction.new(lambda *_: self.reload() or True)
+        ))
+        self.window.add_controller(shortcut_controller)
+
+    def reload(self, *_):
+        try:
+            self.emit('reload')
+        except Exception:
+            LOG.exception("Reload failed")
+        self.rebuild_content()
+
     def connect_device_gtk_events(self, device_type: str, device_id: str, device: DeviceWidget):
         '''
         Connect a device widget events to the model
@@ -394,6 +409,7 @@ class GtkController(SignalModel):
             'settings_pressed': self.settings_menu_open,
             'settings_change': self.settings_menu_apply,
             'help_pressed': self.open_welcome_window,
+            'reload_pressed': self.reload,
         }
 
         for signal_name, callback in signal_map.items():

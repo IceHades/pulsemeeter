@@ -168,6 +168,42 @@ class DeviceController(SignalModel):
         device = self.device_repository.get_device(device_type, device_id)
         device.present = False
 
+    def reload_devices(self):
+        for device_type in ('vi', 'b'):
+            for device_id, device in self.device_repository.get_devices_by_type(device_type).items():
+                if device.external or pmctl.device_exists(device.name):
+                    continue
+                self._try_init_device(device_type, device_id, "Reload init failed for %s/%s", wait=False)
+
+        self._wait_for_ports([
+            device
+            for device_type in ('vi', 'b')
+            for device in self.device_repository.get_devices_by_type(device_type).values()
+        ])
+
+        for device_type in ('vi', 'b', 'hi', 'a'):
+            for device in self.device_repository.get_devices_by_type(device_type).values():
+                if device.init_failed and device_type in ('vi', 'b'):
+                    continue
+                pa_device = pmctl.get_device_by_name(device.device_type, device.name)
+                device.present = pa_device is not None
+                if not device.present:
+                    continue
+                if device_type in ('hi', 'a'):
+                    device.init_failed = False
+                    device.init_error = ''
+                try:
+                    device.update_from_pa(pa_device)
+                except Exception:
+                    LOG.exception("Failed to read state of %s", device.name)
+
+        for device_type in ('vi', 'hi'):
+            for device_id in self.device_repository.get_devices_by_type(device_type):
+                try:
+                    self.reconnect(device_type, device_id)
+                except Exception:
+                    LOG.exception("Skipping reconnect for %s/%s", device_type, device_id)
+
     def reconnect(self, device_type: str, device_id: str):
         '''
         Recreate the pmctl connections for a device.
