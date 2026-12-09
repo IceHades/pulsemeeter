@@ -333,6 +333,10 @@ class GtkController(SignalModel):
     def rebuild_content(self):
         self.stop_all_vumeters()
 
+        for app_type in ('sink_input', 'source_output'):
+            for app_widget in self.content.app_box[app_type].widgets.values():
+                app_widget.detach()
+
         # Clear handler references (old widgets being destroyed)
         for device_type in ('a', 'b', 'vi', 'hi'):
             self.device_handlers[device_type].clear()
