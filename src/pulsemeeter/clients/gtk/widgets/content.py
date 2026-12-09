@@ -21,7 +21,8 @@ class Content(Gtk.Box):
         "add_device_pressed": (GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, (GObject.TYPE_PYOBJECT, str, str)),
         "settings_pressed": (GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, ()),
         "settings_change": (GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, (GObject.TYPE_PYOBJECT,)),
-        "help_pressed": (GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, ())
+        "help_pressed": (GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, ()),
+        "reload_pressed": (GObject.SIGNAL_RUN_FIRST, GObject.TYPE_NONE, ())
     }
 
     def __init__(self, *args, **kwargs):
@@ -76,7 +77,25 @@ class Content(Gtk.Box):
             ]
         )
 
+        self.reload_button = Gtk.Button(icon_name='view-refresh-symbolic')
+        self.reload_button.set_tooltip_text(_('Reload devices and apps (F5)'))
+        self.reload_button.connect('clicked', self._on_reload_pressed)
+        Gtk.Accessible.update_property(
+            self.reload_button,
+            [
+                Gtk.AccessibleProperty.LABEL,
+                Gtk.AccessibleProperty.DESCRIPTION,
+            ],
+            [
+                _('Reload'),
+                _('Reload devices and apps (F5)'),
+            ]
+        )
+
         self.app_box = {'sink_input': WidgetBox(), 'source_output': WidgetBox()}
+
+    def _on_reload_pressed(self, _):
+        self.emit('reload_pressed')
 
     def _on_device_create(self, _, popover):
         schema = popover.to_schema()

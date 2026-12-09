@@ -85,6 +85,10 @@ class AppWidget(Gtk.Frame):
         self.app_model.pinned = app.pinned
         self.app_model.object_id = app.object_id
 
+    def detach(self):
+        self.combobox.handler_block(self.handlers['app_device'])
+        self.combobox.set_model(None)
+
     def change_device(self, device_name: str):
         if self.combobox.get_active_text() == device_name:
             return
