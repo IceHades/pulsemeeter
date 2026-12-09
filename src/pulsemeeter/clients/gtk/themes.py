@@ -132,7 +132,16 @@ window.pulsemeeter scale slider {
     background-color: @relic_text;
     background-image: none;
     border: 2px solid @relic_cyan;
+    border-radius: 50%;
     box-shadow: none;
+    min-width: 10px;
+    min-height: 10px;
+    margin: -5px;
+}
+
+window.pulsemeeter scale slider:hover,
+window.pulsemeeter scale slider:active {
+    border-color: @relic_gold;
 }
 
 window.pulsemeeter scale value {
