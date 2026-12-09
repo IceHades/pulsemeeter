@@ -59,6 +59,7 @@ window.pulsemeeter frame.app-frame {
     background-color: @relic_card;
     border: 1px solid @relic_line;
     border-radius: 5px;
+    padding: 6px 8px;
 }
 
 window.pulsemeeter frame.device-frame label,
