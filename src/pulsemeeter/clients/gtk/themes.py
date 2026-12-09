@@ -104,9 +104,65 @@ window.pulsemeeter button.mute-button:checked {
 }
 
 window.pulsemeeter button.header-button,
-window.pulsemeeter menubutton.header-button > button {
+window.pulsemeeter menubutton.header-button > button,
+window.pulsemeeter menubutton.add-button > button {
     color: @relic_gold;
     border-color: @relic_gold_dim;
+}
+
+window.pulsemeeter menubutton.add-button > button:hover {
+    border-color: @relic_gold;
+    background-color: #16202e;
+}
+
+window.pulsemeeter button.mute-button label,
+window.pulsemeeter frame button.mute-button label,
+window.pulsemeeter button.primary-button label,
+window.pulsemeeter frame button.primary-button label {
+    color: #9aa3b5;
+    font-size: 11px;
+}
+
+window.pulsemeeter button.mute-button,
+window.pulsemeeter button.primary-button {
+    padding: 2px 8px;
+    min-height: 0;
+}
+
+window.pulsemeeter frame button.mute-button:checked label {
+    color: @relic_red_text;
+}
+
+window.pulsemeeter frame button.primary-button:checked label {
+    color: @relic_cyan_text;
+}
+
+window.pulsemeeter dropdown > button,
+window.pulsemeeter frame dropdown > button {
+    color: @relic_gold;
+    border-color: @relic_gold_dim;
+    background-color: @relic_card;
+}
+
+window.pulsemeeter dropdown > button:hover,
+window.pulsemeeter frame dropdown > button:hover {
+    border-color: @relic_gold;
+}
+
+window.pulsemeeter dropdown > button label,
+window.pulsemeeter frame.app-frame dropdown > button label,
+window.pulsemeeter frame.device-frame dropdown > button label {
+    color: @relic_gold;
+}
+
+window.pulsemeeter dropdown > button arrow,
+window.pulsemeeter dropdown > button image {
+    color: @relic_gold;
+}
+
+window.pulsemeeter popover row label,
+window.pulsemeeter frame popover row label {
+    color: @relic_text;
 }
 
 window.pulsemeeter button:disabled {
@@ -250,11 +306,23 @@ THEMES = {
 
 DARK_THEMES = {'Dark Relic'}
 
-_state = {'provider': None, 'prefer_dark': None}
+LABELED_THEMES = {'Dark Relic'}
+
+_state = {'provider': None, 'prefer_dark': None, 'name': DEFAULT_THEME}
 
 
 def get_theme_list() -> list[str]:
     return list(THEMES)
+
+
+def show_button_labels() -> bool:
+    return _state['name'] in LABELED_THEMES
+
+
+def toggle_child(icon_name: str, text: str) -> Gtk.Widget:
+    if show_button_labels():
+        return Gtk.Label(label=text)
+    return Gtk.Image.new_from_icon_name(icon_name)
 
 
 def apply_theme(name: str):
@@ -266,6 +334,8 @@ def apply_theme(name: str):
     if name not in THEMES:
         LOG.warning('Unknown theme %s, using %s', name, DEFAULT_THEME)
         name = DEFAULT_THEME
+
+    _state['name'] = name
 
     if _state['provider'] is not None:
         Gtk.StyleContext.remove_provider_for_display(display, _state['provider'])

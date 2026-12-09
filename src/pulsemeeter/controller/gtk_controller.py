@@ -310,10 +310,11 @@ class GtkController(SignalModel):
         layout_changed = self.config_model.layout != config_schema['layout']
         self.config_model.layout = config_schema['layout']
         theme = config_schema.get('theme') or self.config_model.theme
-        if theme != self.config_model.theme:
+        theme_changed = theme != self.config_model.theme
+        if theme_changed:
             self.config_model.theme = theme
             themes.apply_theme(theme)
-        if layout_changed:
+        if layout_changed or theme_changed:
             self.rebuild_content()
         elif vumeters_changed:
             if self.config_model.vumeters:

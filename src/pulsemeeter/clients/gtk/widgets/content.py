@@ -123,4 +123,6 @@ class Content(Gtk.Box):
         self.emit('add_device_pressed', popover, device_type, None)
 
     def _new_device_button(self):
-        return Gtk.MenuButton(icon_name='list-add-symbolic')
+        button = Gtk.MenuButton(icon_name='list-add-symbolic')
+        button.add_css_class('add-button')
+        return button
