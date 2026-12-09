@@ -129,6 +129,7 @@ window.pulsemeeter button.primary-button {
     padding: 2px 8px;
     min-height: 0;
     margin-top: 6px;
+    margin-left: 8px;
 }
 
 window.pulsemeeter frame button.mute-button:checked label {
