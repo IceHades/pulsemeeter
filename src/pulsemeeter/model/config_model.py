@@ -26,6 +26,7 @@ class ConfigModel(BaseModel):
     cleanup: bool = False
     layout: str = 'Blocks'
     theme: str = 'System'
+    language: str = 'system'
     window_width: int = 800
     window_height: int = 600
 

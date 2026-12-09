@@ -2,6 +2,7 @@
 Settings for the runtime of pulsemeeter
 '''
 import gettext
+import json
 import os
 
 
@@ -22,6 +23,30 @@ LOG_FILE = os.path.join(LOG_DIR, 'pulsemeeter.log')
 
 # logging
 DEBUG = False
+
+SYSTEM_LANGUAGE = 'system'
+LANGUAGES = {
+    SYSTEM_LANGUAGE: 'System',
+    'en': 'English',
+    'de_DE': 'Deutsch',
+    'es': 'Español',
+    'et': 'Eesti',
+    'pt_BR': 'Português (Brasil)',
+}
+
+
+def read_language(config_file):
+    try:
+        with open(config_file, encoding='utf-8') as file:
+            language = json.load(file).get('language', SYSTEM_LANGUAGE)
+    except (OSError, ValueError, AttributeError):
+        return SYSTEM_LANGUAGE
+    return language if language in LANGUAGES else SYSTEM_LANGUAGE
+
+
+LANGUAGE = read_language(CONFIG_FILE)
+if LANGUAGE != SYSTEM_LANGUAGE:
+    os.environ['LANGUAGE'] = LANGUAGE
 
 # Translations
 LOCALE_DIR = ''
