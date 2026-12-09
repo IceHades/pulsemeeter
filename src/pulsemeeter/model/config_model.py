@@ -25,6 +25,7 @@ class ConfigModel(BaseModel):
     vumeters: bool = True
     cleanup: bool = False
     layout: str = 'Blocks'
+    theme: str = 'System'
     window_width: int = 800
     window_height: int = 600
 

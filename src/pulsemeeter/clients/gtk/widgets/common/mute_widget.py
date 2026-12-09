@@ -3,8 +3,10 @@ import gettext
 # pylint: disable=wrong-import-order,wrong-import-position
 import gi
 gi.require_version('Gtk', '4.0')
-from gi.repository import Gtk, Gio, GObject  # noqa: E402
+from gi.repository import Gtk, GObject  # noqa: E402
 # pylint: enable=wrong-import-order,wrong-import-position
+
+from pulsemeeter.clients.gtk import themes  # noqa: E402
 
 _ = gettext.gettext
 
@@ -16,10 +18,9 @@ class MuteWidget(Gtk.ToggleButton):
     }
 
     def __init__(self, active: bool, *args, **kwargs):
-        icon = Gio.ThemedIcon(name='audio-volume-muted')
-        image = Gtk.Image.new_from_gicon(icon)
         super().__init__(active=active, *args, **kwargs)
-        self.set_child(image)
+        self.set_child(themes.toggle_child('audio-volume-muted', _('Mute')))
+        self.add_css_class('mute-button')
         self._signal_handler_id = self.connect('toggled', self._on_toggled)
         Gtk.Accessible.update_property(self, [Gtk.AccessibleProperty.LABEL], [_('Mute')])
         self.set_tooltip_text(_('Mute toggle'))

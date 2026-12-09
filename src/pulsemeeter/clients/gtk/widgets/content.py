@@ -29,6 +29,7 @@ class Content(Gtk.Box):
         super().__init__(*args, **kwargs)
         self.settings_button = Gtk.MenuButton(icon_name='emblem-system-symbolic')
         self.settings_box = SettingsMenuBox()
+        self.settings_button.add_css_class('header-button')
 
         gesture = Gtk.GestureClick.new()
         gesture.connect("pressed", self._on_settings_pressed)
@@ -78,6 +79,7 @@ class Content(Gtk.Box):
         )
 
         self.reload_button = Gtk.Button(icon_name='view-refresh-symbolic')
+        self.reload_button.add_css_class('header-button')
         self.reload_button.set_tooltip_text(_('Reload devices and apps (F5)'))
         self.reload_button.connect('clicked', self._on_reload_pressed)
         Gtk.Accessible.update_property(
@@ -121,4 +123,6 @@ class Content(Gtk.Box):
         self.emit('add_device_pressed', popover, device_type, None)
 
     def _new_device_button(self):
-        return Gtk.MenuButton(icon_name='list-add-symbolic')
+        button = Gtk.MenuButton(icon_name='list-add-symbolic')
+        button.add_css_class('add-button')
+        return button
